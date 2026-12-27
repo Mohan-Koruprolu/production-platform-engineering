@@ -16,4 +16,4 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 if __name__ == "__main__":
-    ThreadingHTTPServer(("127.0.0.1",8080),Handler).serve_forever()
+    ThreadingHTTPServer((os.environ.get("BIND_HOST","127.0.0.1"),8080),Handler).serve_forever()
