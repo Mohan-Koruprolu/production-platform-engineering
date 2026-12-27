@@ -1,5 +1,7 @@
 # Production Platform Engineering Lab
 
+**[Engineering handbook: beginner to expert, architecture diagrams, runbooks and interview guide](docs/engineering-handbook.md)**
+
 AI-assisted delivery and reliability lab using a non-root Python HTTP service, Docker, Kubernetes and Terraform. Not a production deployment.
 
 ```sh
