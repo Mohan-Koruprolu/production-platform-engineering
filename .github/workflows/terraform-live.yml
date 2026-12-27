@@ -1,0 +1,23 @@
+name: Terraform disposable deployment
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  apply-destroy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+      - uses: azure/setup-kubectl@v4
+        with:
+          version: 'v1.32.3'
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.11.4'
+      - run: |
+          go install sigs.k8s.io/kind@v0.27.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - run: bash scripts/terraform-lab.sh
