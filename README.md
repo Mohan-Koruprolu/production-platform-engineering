@@ -1,19 +1,21 @@
 # Production Platform Engineering Lab
 
-AI-assisted deployment and reliability exercises for a minimal Python HTTP service. This is a lab, not production infrastructure.
+AI-assisted delivery and reliability lab using a non-root Python HTTP service, Docker, Kubernetes and Terraform. Not a production deployment.
 
 ```sh
-python3 app.py
 python3 -m unittest discover -v
 sh scripts/smoke.sh
+bash scripts/kind-smoke.sh
 ```
 
-The service exposes /healthz and /readyz; READY=0 makes readiness fail while liveness remains healthy. The Docker image runs as a non-root user.
+The app separates readiness from liveness. The disposable Kubernetes experiment exercises deployment, an unsuccessful readiness rollout and recovery. Explicit kubeconfig isolation prevents modification of the active cluster.
 
-## Kubernetes and Terraform
+## Verified evidence
 
-Run `bash scripts/kind-smoke.sh` with Docker, kind and kubectl available. It creates a disposable cluster, deploys the image, tests readiness failure and restores readiness.
+- [Docker build and smoke test](https://github.com/Mohan-Koruprolu/production-platform-engineering/actions/runs/52084982529): passed.
+- [Kubernetes deployment and readiness recovery](https://github.com/Mohan-Koruprolu/production-platform-engineering/actions/runs/52084982523): passed.
+- [Terraform static validation](https://github.com/Mohan-Koruprolu/production-platform-engineering/actions/runs/52084982588): passed.
 
-Terraform configuration under terraform/ targets an explicitly supplied kubeconfig and context. Run terraform init -backend=false and terraform validate in that directory for static validation. Actual apply/destroy must be restricted to a disposable cluster; the image needs to be loaded first. Do not commit state or credentials.
+The [Terraform disposable deployment workflow](https://github.com/Mohan-Koruprolu/production-platform-engineering/actions/workflows/terraform-live.yml) exercises apply, service readiness and destroy with temporary local state. Its run conclusion is the source of truth for live validation. No cloud infrastructure or production SLO is claimed.
 
-[CI](https://github.com/Mohan-Koruprolu/production-platform-engineering/actions) includes Python, Docker, Terraform validation and Kubernetes workflows. Static validation is not cloud provisioning; real Terraform apply is unverified.
+[Deployment notes](docs/deployment.md) · [CI](https://github.com/Mohan-Koruprolu/production-platform-engineering/actions)
