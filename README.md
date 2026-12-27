@@ -16,6 +16,6 @@ The app separates readiness from liveness. The disposable Kubernetes experiment 
 - [Kubernetes deployment and readiness recovery](https://github.com/Mohan-Koruprolu/production-platform-engineering/actions/runs/52084982523): passed.
 - [Terraform static validation](https://github.com/Mohan-Koruprolu/production-platform-engineering/actions/runs/52084982588): passed.
 
-The [Terraform disposable deployment workflow](https://github.com/Mohan-Koruprolu/production-platform-engineering/actions/workflows/terraform-live.yml) exercises apply, service readiness and destroy with temporary local state. Its run conclusion is the source of truth for live validation. No cloud infrastructure or production SLO is claimed.
+The [Terraform disposable deployment workflow](https://github.com/Mohan-Koruprolu/production-platform-engineering/actions/workflows/terraform-live.yml) exercises apply, service readiness and destroy with temporary local state. The [apply/destroy run](https://github.com/Mohan-Koruprolu/production-platform-engineering/actions/runs/52087629603) passed, including service readiness and namespace cleanup. No cloud infrastructure or production SLO is claimed.
 
 [Deployment notes](docs/deployment.md) · [CI](https://github.com/Mohan-Koruprolu/production-platform-engineering/actions)
