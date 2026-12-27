@@ -1,5 +1,11 @@
 name: Terraform disposable deployment
-on: [workflow_dispatch]
+on:
+  push:
+    paths:
+      - 'terraform/**'
+      - 'scripts/terraform-lab.sh'
+      - '.github/workflows/terraform-live.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
